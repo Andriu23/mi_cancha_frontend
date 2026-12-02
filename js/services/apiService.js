@@ -2,7 +2,7 @@
 import { obtenerToken, cerrarSesion } from "./sesionService.js";
 
 // context-path del backend (application.properties) + puerto; ajusta el puerto si no es 8080
-export const API_URL = "http://localhost:8080/mi-cancha/api";
+export const API_URL = "https://mi-cancha-backend-33a38.containers.snapdeploy.app/mi-cancha/api";
 
 const MENSAJES_POR_ESTADO = {
     400: "Revisa los datos ingresados.",
