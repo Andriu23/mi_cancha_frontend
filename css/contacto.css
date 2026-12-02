@@ -1,0 +1,345 @@
+
+/* ========================================
+   VARIABLES DE COLOR
+======================================== */
+
+:root {
+    --verdeMarca: #00843D;
+    --verdeOsucro: #006B32;
+    --verdeCancha: #00A650;
+    --verdeMenta: #D9F2E3;
+    --verdeNiebla: #F1F8F3;
+    --naranjaDeportivo: #FF8737;
+    --carbonVerdoso: #26372E;
+    --blanco: #ffffff;
+    --grisVerdoso: #64736A;
+    --grisSeparacion: #E5E9E6;
+    --black: #1a1a1a;
+}
+
+/* ========================================
+   MAIN Y PRESENTACIÓN
+======================================== */
+
+
+.contenido-principal {
+    flex: 1;
+    width: 100%;
+    margin-bottom: 10px;
+    background: var(--blanco);
+    color: var(--carbonVerdoso);
+}
+
+.section-contacto {
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-nosotros-contacto {
+  position: relative;
+  width: 100%;
+  height: 50vh;
+  min-height: 320px;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+  url('../img/Fondo3.webp') center/cover no-repeat;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 35%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-nosotros-contacto::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.section-contacto > h1 {
+    padding: 55px 20px 10px;
+    text-align: center;
+    color: var(--carbonVerdoso);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+.bienvenida {
+    display: block;
+    margin: 10px 0;
+    padding: 20px 20px;
+    color: var(--verdeMarca);
+    text-align: center;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-contacto > h2 {
+    margin: 10px auto;
+    padding-top: 25px;
+    color: var(--carbonVerdoso);
+    text-align: center;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+}
+
+.descripcion {
+    max-width: 700px;
+    margin: 18px auto 42px;
+    padding: 0 20px;
+    color: var(--grisVerdoso);
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* ========================================
+   FORMULARIO Y CANALES
+======================================== */
+
+.section-formulario {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 0.8fr);
+    align-items: start;
+    gap: 30px;
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.section-formulario form,
+.canales {
+    min-width: 0;
+    padding: clamp(22px, 3vw, 35px);
+    background: var(--blanco);
+    border: 1px solid var(--grisSeparacion);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(38, 55, 46, 0.06);
+}
+
+.formulario-titulo {
+    display: block;
+    margin-bottom: 25px;
+    color: var(--carbonVerdoso);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.fieldset-formulario {
+    min-width: 0;
+    border: none;
+}
+
+.fieldset-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--carbonVerdoso);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.fieldset-formulario input,
+.fieldset-formulario select,
+.fieldset-formulario textarea {
+    width: 100%;
+    min-height: 46px;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    color: var(--carbonVerdoso);
+    background: #FAFCFA;
+    border: 1px solid #D6E0D8;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fieldset-formulario textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.fieldset-formulario input:focus,
+.fieldset-formulario select:focus,
+.fieldset-formulario textarea:focus {
+    background: var(--blanco);
+    border-color: var(--verdeMarca);
+    box-shadow: 0 0 0 3px rgba(0, 132, 61, 0.12);
+}
+
+.fieldset-formulario button[type="submit"] {
+    width: 100%;
+    padding: 13px 20px;
+    color: var(--blanco);
+    background: var(--verdeMarca);
+    border: 1px solid var(--verdeMarca);
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.fieldset-formulario button[type="submit"]:hover {
+    background: var(--verdeOsucro);
+    border-color: var(--verdeOsucro);
+}
+
+/* ========================================
+   CANALES DE ATENCIÓN
+======================================== */
+
+.canales {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('../img/Fondo5.webp') center/cover no-repeat;
+}
+
+.titulo-canales {
+    margin-bottom: 10px;
+    color: var(--verdeMenta);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.descripcion-canales {
+    margin-bottom: 22px;
+    color: var(--grisVerdoso);
+    line-height: 1.7;
+}
+
+.correo,
+.whatsapp,
+.reloj {
+    margin-top: 15px;
+    padding: 20px;
+    background: var(--blanco);
+    border: 1px solid var(--grisSeparacion);
+    border-radius: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.correo:hover,
+.whatsapp:hover,
+.reloj:hover {
+    border-color: #A7D8B6;
+    transform: translateY(-2px);
+}
+
+.correo > i,
+.whatsapp > i,
+.reloj > i {
+    display: inline-grid;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    place-items: center;
+    color: var(--verdeMarca);
+    background: var(--verdeMenta);
+    border-radius: 10px;
+    font-size: 1.3rem;
+}
+
+.canal-correo {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--carbonVerdoso);
+    font-weight: 700;
+}
+
+.correo h5,
+.whatsapp h5,
+.reloj h5 {
+    margin-bottom: 8px;
+    color: var(--verdeOsucro);
+    font-size: 0.92rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.correo p,
+.whatsapp p,
+.reloj p {
+    margin-bottom: 0;
+    color: var(--grisVerdoso);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+/* ========================================
+   DISEÑO RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+    .section-formulario {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+    }
+
+    .canales {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .titulo-canales,
+    .descripcion-canales {
+        grid-column: 1 / -1;
+    }
+
+    .correo,
+    .whatsapp,
+    .reloj {
+        margin-top: 0;
+    }
+
+    .reloj {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 576px) {
+    .section-contacto > h1 {
+        padding-top: 45px;
+    }
+
+    .descripcion {
+        margin-bottom: 30px;
+        font-size: 0.94rem;
+    }
+
+    .section-formulario {
+        width: 92%;
+        gap: 22px;
+    }
+
+    .section-formulario form,
+    .canales {
+        padding: 22px;
+    }
+
+    .canales {
+        display: block;
+    }
+
+    .correo,
+    .whatsapp,
+    .reloj {
+        margin-top: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .correo,
+    .whatsapp,
+    .reloj,
+    .btn-contacto,
+    .btn-cta {
+        transition: none;
+    }
+}

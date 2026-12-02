@@ -1,0 +1,943 @@
+﻿:root {
+  --verdeMarca: #00843D;
+  --verdeOsucro: #006B32;
+  --verdeCancha: #00A650;
+  --verdeMenta: #D9F2E3;
+  --verdeNiebla: #F1F8F3;
+  --narajaDeportivo: #FF8737;
+  --carbonVerdoso: #26372E;
+  --blanco: #ffffff;
+  --grisVerdoso: #64736A;
+  --grisSeparacion: #E5E9E6;
+  --black: #1a1a1a;
+
+  /* Escala tipográfica unificada */
+  --font-principal: "Poppins", system-ui, -apple-system, sans-serif;
+  --text-hero: clamp(2rem, 5vw, 3.2rem);
+  --text-h2: clamp(1.5rem, 3.2vw, 2.1rem);
+  --text-h3: clamp(1.15rem, 2vw, 1.35rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+
+  /* Espaciado y contenedores estándar */
+  --container-max: 1140px;
+  --container-width: min(1140px, 92%);
+  --section-gap: clamp(2.5rem, 5vw, 3.5rem);
+  --hero-height: 45vh;
+  --hero-min-height: 300px;
+}
+
+* { 
+    box-sizing: border-box;
+    margin: 0; 
+    padding: 0; 
+}
+
+/* ===== Sistema Unificado de Páginas Internas (Alta especificidad) ===== */
+
+/* 1. Forzar tipografía nativa y herencia en formularios en todas las vistas */
+html body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+body button,
+body input,
+body select,
+body textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* 2. Estandarizar altura y espacio superior de los banners (Hero) */
+body .hero-catalogo,
+body .hero-nosotros,
+body .hero-nosotros-contacto,
+body .hero-nosotros-admin,
+body .hero-titulo-admin,
+body .hero-reservas{
+  position: relative;
+  width: 100%;
+  height: 45vh;
+  min-height: 320px;
+  padding-top: 72px; /* Compensa exactamente la barra de navegación fija */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* 3. Estandarizar TODOS los títulos principales (H1) */
+body .hero-catalogo h1,
+body .hero-nosotros h1,
+body .hero-nosotros-admin h1,
+body .hero-titulo-admin,
+body .hero-titulo-reservas,
+body .hero-nosotros-contacto h1,
+body .welcome h1 {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 1rem;
+  font-family: inherit;
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* Estandarizar subtítulos de sección (H2) */
+body .catalogo-intro h2,
+body .seccion > h2,
+body .section-contacto > h2,
+body main.contenedor h2,
+body .section-heading h2 {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+/* Estandarizar el ancho y los márgenes exteriores del contenido principal */
+body .catalogo,
+body .contenido,
+body main.contenedor,
+body .reservas,
+body .section-formulario,
+body .page-shell {
+  width: var(--container-width);
+  max-width: var(--container-max);
+  margin: var(--section-gap) auto;
+}
+
+
+/* Estandarizar los banners (Hero) de las páginas internas */
+.hero-catalogo,
+.hero-nosotros,
+.hero-nosotros-contacto,
+.hero-nosotros-admin,
+.hero-reservas {
+  height: var(--hero-height) !important;
+  min-height: var(--hero-min-height) !important;
+  padding-top: 72px; /* Compensa la altura de la navbar fija */
+}
+
+a { 
+    color: inherit; 
+    text-decoration: none;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5%;
+  background: transparent;
+  transition: all 0.35s ease-in-out;
+}
+
+/* Estado cuando se hace scroll (Navbar Verde con textura de líneas de balón) */
+.navbar.scrolled {
+  padding: 0.8rem 5%;
+  background-color: var(--verdeOsucro);
+  background-image: 
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 2px, transparent 0, transparent 50px),
+    linear-gradient(135deg, rgba(0, 132, 61, 0.95), rgba(0, 80, 35, 0.98));
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  /*backdrop-filter: blur(8px);*/
+} 
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--blanco);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.logo-marca {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  /* sombra oscura alrededor (como el fondo del footer) para que el neón resalte sobre el verde */
+  filter: brightness(1.15) saturate(1.2) drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
+}
+
+.logo-text:hover {
+  color: var(--verdeCancha)
+}
+
+.menu { 
+    display: flex; 
+    gap: 0.5rem; 
+    list-style: none; 
+    align-items: center;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  color: var(--blanco);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 6px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  transition: color 0.2s, background 0.2s;
+}
+
+.menu a:hover { 
+    color: var(--verdeCancha);  
+}
+
+.menu a.activo { 
+    color: var(--blanco);
+    border-bottom: 2px solid var(--narajaDeportivo);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.login {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--blanco);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.login:hover {
+    background: var(--verdeCancha);
+    border-color: var(--verdeCancha);
+}
+
+/* en la página de perfil: anillo naranja, igual que el subrayado del menú activo */
+.login.activo,
+.login.activo:hover {
+    border: 2px solid var(--narajaDeportivo);
+}
+
+.login svg { 
+    width: 18px; 
+    height: 18px; 
+}
+
+/* Botón Hamburguesa */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px;
+  z-index: 1001;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: var(--blanco);
+  border-radius: 3px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* VIDEO */
+
+/* ===== Estilos para el Video ===== */
+.hero-inicio {
+  position: relative;
+  width: 100%;
+  height:  100vh;/* Un poco más alto para que luzca el video */
+  min-height: 450px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45); /* Capa oscura para contraste */
+  z-index: 2;
+}
+
+.hero-contenido-inicio {
+  position: relative;
+  z-index: 3;
+  color: var(--blanco);
+  padding: 0 1rem;
+  max-width: 800px;
+}
+
+.hero-contenido-inicio .hero-titulo {
+  font-size: clamp(2.2rem, 7vw, 4rem);
+  font-family: cursive, sans-serif;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-subtitulo {
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--grisSeparacion);
+  margin-bottom: 1.8rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  font-family: cursive, sans-serif;
+}
+
+/* ===== Sistema Unificado de Páginas Internas ===== */
+.hero-catalogo,
+.hero-nosotros,
+.hero-nosotros-contacto,
+.hero-nosotros-admin,
+.hero-reservas {
+  height: var(--hero-height);
+  min-height: var(--hero-min-height);
+  padding-top: 72px;
+}
+
+.hero-catalogo h1,
+.hero-titulo,
+.hero-titulo-admin,
+.hero-titulo-reservas,
+.hero-nosotros-contacto h1 {
+  font-family: var(--font-principal);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.catalogo-intro h2,
+.seccion > h2,
+.section-contacto > h2,
+main.contenedor h2 {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.catalogo,
+.contenido,
+main.contenedor,
+.reservas,
+.section-formulario,
+.page-shell {
+  width: var(--container-width);
+  max-width: var(--container-max);
+  margin: var(--section-gap) auto;
+}
+
+/* ===== Animación de entrada unificada (style.css) ===== */
+@keyframes aparecerTexto {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Títulos principales de los banners (Hero) */
+body .hero-catalogo h1,
+body .hero-titulo-admin,
+body .hero-titulo-reservas {
+  animation: aparecerTexto 0.9s ease-out both;
+}
+
+/* 2. Contenedores principales (entran un instante después para dar fluidez) */
+body .catalogo,
+body main.contenedor,
+body .reservas {
+  animation: aparecerTexto 0.9s ease-out 0.15s both;
+}
+
+/* 3. Accesibilidad: desactivar animación si el usuario prefiere reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  body .hero-catalogo h1,
+  body .hero-titulo-admin,
+  body .hero-titulo-reservas,
+  body .catalogo,
+  body main.contenedor,
+  body .reservas {
+    animation: none;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .hero-inicio {
+    height: 50vh;
+    min-height: 350px;
+  }
+}
+
+/* FOOTER */
+.site-footer {
+  background-color: var(--carbonVerdoso);
+  color: var(--blanco);
+  margin-top: auto;
+}
+
+.footer-container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+  padding: 50px 0 35px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.footer-logo img {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+
+.footer-logo-text {
+  color: var(--blanco);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.footer-description {
+  max-width: 220px;
+  margin: 0;
+  color: var(--grisSeparacion);
+  font-size: 13px;
+}
+
+.footer-column h2 {
+  margin: 4px 0 10px;
+  color: var(--blanco);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.footer-column ul,
+.footer-column address {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.footer-column a {
+  color: var(--grisSeparacion);
+  transition: color 180ms ease;
+}
+
+.footer-column a:hover {
+  color: var(--verdeCancha);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 15px 5%;
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: var(--grisSeparacion);
+  font-size: 12px;
+}
+
+/* Media Queries para Dispositivos Móviles y Tablets */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: flex;
+    order: 3; /* Coloca el botón hamburguesa al extremo derecho, junto al icono de perfil */
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    margin-right: 0.75rem;
+  }
+
+  /* Menú flotante compacto y translúcido en pantallas pequeñas */
+  .menu {
+    position: fixed;
+    top: 72px; /* Se despliega justo debajo de la barra superior */
+    right: 4%;
+    left: auto;
+    width: min(250px, 85vw);
+    height: auto; /* Se ajusta solo al contenido, sin tapar toda la pantalla */
+    padding: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    
+    /* Fondo oscuro elegante con desenfoque que combina con el hero */
+    background: rgba(24, 35, 29, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0.3rem;
+
+    /* Oculto por defecto con animación suave */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.97);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    z-index: 1000;
+  }
+
+  /* Estado abierto controlado por tu JS actual */
+  .menu.activo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Asegura que cada <li> ocupe todo el ancho de la tarjeta */
+  .menu li {
+    width: 100%;
+  }
+
+  .menu a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    width: 100%;
+    padding: 0.65rem 0.95rem;
+    border-radius: 10px;
+    text-shadow: none;
+  }
+
+  .menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--verdeCancha);
+  }
+
+  .menu a.activo {
+    background: rgba(0, 166, 80, 0.16);
+    color: var(--verdeCancha);
+    border-bottom: none;
+    border-left: 3px solid var(--narajaDeportivo);
+  }
+
+  /* Animación cruzada del botón hamburguesa cuando está abierto */
+  .menu-toggle.activo span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu-toggle.activo span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.activo span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 26px 0 16px;
+    text-align: center;
+  }
+  
+  .navbar {
+    padding: 1rem 4%;
+  }
+
+  .footer-brand {
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-logo img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-logo-text {
+    font-size: 1.15rem;
+  }
+
+   .footer-description {
+    max-width: none;
+  }
+
+  /* títulos pequeños en mayúscula */
+  .footer-column h2 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* los enlaces pasan de ir uno debajo del otro a ir en línea */
+  .footer-column ul,
+  .footer-column address {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 0;
+  }
+
+  /* punto separador entre enlaces: "Nosotros · Preguntas frecuentes · ..." */
+  .footer-column li + li::before,
+  .footer-column a[href^="tel"] + a[href^="tel"]::before {
+    content: "·";
+    margin: 0 8px;
+    color: var(--grisVerdoso);
+  }
+
+  /* en contacto, la ubicación y el correo van cada uno en su propia línea */
+  .footer-column address span,
+  .footer-column address a[href^="mailto"] {
+    flex-basis: 100%;
+  }
+
+  .footer-bottom {
+    padding: 10px 5%;
+  }
+}
+
+/* ===== Menú desplegable del usuario (pegar al final de style.css) ===== */
+.nav-actions {
+  position: relative;
+}
+
+.login {
+  position: relative;
+}
+
+button.login {
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* puntito verde cuando hay sesión iniciada */
+.login.con-sesion::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  background: var(--verdeCancha);
+  border: 2px solid var(--verdeOsucro);
+  border-radius: 50%;
+}
+
+.menu-usuario {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1100;
+  width: min(280px, calc(100vw - 2rem));
+  padding: 0.5rem;
+  color: var(--carbonVerdoso);
+  background: var(--blanco);
+  border: 1px solid var(--grisSeparacion);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(20, 30, 24, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.menu-usuario.abierto {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* flechita que apunta al icono */
+.menu-usuario::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 14px;
+  width: 12px;
+  height: 12px;
+  background: var(--blanco);
+  border-top: 1px solid var(--grisSeparacion);
+  border-left: 1px solid var(--grisSeparacion);
+  transform: rotate(45deg);
+}
+
+/* si la pantalla es baja (celular en horizontal) el contenido hace scroll sin cortar la flecha */
+.menu-usuario-panel {
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+}
+
+.menu-usuario-cabecera {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 0.4rem;
+  background: var(--verdeNiebla);
+  border-radius: 12px;
+}
+
+.menu-usuario-avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blanco);
+  background: var(--verdeMarca);
+  border-radius: 50%;
+}
+
+.menu-usuario-avatar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.menu-usuario-datos {
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.menu-usuario-datos strong,
+.menu-usuario-datos span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-usuario-datos strong {
+  font-size: 0.95rem;
+}
+
+.menu-usuario-datos span {
+  font-size: 0.8rem;
+  color: var(--grisVerdoso);
+}
+
+.menu-usuario-lista {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.menu-usuario-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.7rem 0.75rem;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--carbonVerdoso);
+  background: none;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.menu-usuario-item svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--verdeMarca);
+}
+
+.menu-usuario-item:hover,
+.menu-usuario-item:focus-visible {
+  color: var(--verdeOsucro);
+  background: var(--verdeNiebla);
+  outline: none;
+}
+
+.menu-usuario-item:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--verdeCancha);
+}
+
+/* botón principal (Iniciar sesión) */
+.menu-usuario-item.principal {
+  justify-content: center;
+  color: var(--blanco);
+  background: var(--verdeMarca);
+}
+
+.menu-usuario-item.principal svg {
+  color: var(--blanco);
+}
+
+.menu-usuario-item.principal:hover,
+.menu-usuario-item.principal:focus-visible {
+  color: var(--blanco);
+  background: var(--verdeOsucro);
+}
+
+.menu-usuario-separador {
+  height: 1px;
+  margin: 0.4rem 0.25rem;
+  background: var(--grisSeparacion);
+}
+
+.menu-usuario-item.peligro,
+.menu-usuario-item.peligro svg {
+  color: #DC3545;
+}
+
+.menu-usuario-item.peligro:hover,
+.menu-usuario-item.peligro:focus-visible {
+  color: #DC3545;
+  background: #FDECEE;
+}
+
+/* ===== Responsive ===== */
+
+/* pantallas táctiles: áreas de toque de 48px */
+@media (pointer: coarse) {
+  .menu-usuario-item {
+    min-height: 48px;
+  }
+}
+
+/* tableta y celular: el menú sube un poco el ancho y respeta los bordes */
+@media (max-width: 900px) {
+  .menu-usuario {
+    width: min(300px, calc(100vw - 1.5rem));
+  }
+}
+
+/* celular */
+@media (max-width: 480px) {
+  .menu-usuario {
+    top: calc(100% + 10px);
+    padding: 0.4rem;
+    border-radius: 14px;
+  }
+
+  .menu-usuario::before {
+    right: 13px;
+  }
+
+  .menu-usuario-cabecera {
+    padding: 0.65rem;
+  }
+
+  .menu-usuario-item {
+    padding: 0.8rem 0.75rem;
+    font-size: 1rem;
+  }
+}
+
+/* celular pequeño (Fold plegado, iPhone SE): casi todo el ancho */
+@media (max-width: 360px) {
+  .menu-usuario {
+    width: calc(100vw - 1rem);
+  }
+}
+
+/* celular en horizontal: menos alto disponible */
+@media (max-height: 480px) {
+  .menu-usuario-panel {
+    max-height: calc(100vh - 80px);
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-usuario {
+    transition: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 20px;
+    padding: 36px 0 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
